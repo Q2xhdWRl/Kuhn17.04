@@ -1,0 +1,16 @@
+# Bestehend (ocr_engine.py / word_validator.py)
+easyocr>=1.7
+rapidocr-onnxruntime>=1.2
+opencv-python-headless>=4.8
+Pillow>=10.0
+numpy>=1.24
+pyspellchecker>=0.7
+
+# Neu
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+jinja2>=3.1
+PyMuPDF>=1.23
+rapidfuzz>=3.5
+pydantic>=2.5

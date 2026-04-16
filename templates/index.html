@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spendenbescheinigung Prüftool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-title">
+                <h1>Spendenbescheinigung Prüftool</h1>
+                <span class="header-sub">Anhang 37 &mdash; §§ 10b, 34g EStG</span>
+            </div>
+            <div class="header-badge">OCR</div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Upload Section -->
+        <section id="upload-section" class="upload-section">
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <p class="upload-text">Spendenbescheinigungen hierher ziehen</p>
+                <p class="upload-hint">oder klicken zum Auswählen &mdash; JPG, PNG, PDF &mdash; mehrere Dateien möglich</p>
+                <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.pdf" multiple hidden>
+            </div>
+            <div id="file-list" class="file-list hidden"></div>
+            <button id="analyze-btn" class="btn-analyze hidden">Analyse starten</button>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="loading-section hidden">
+            <div class="loading-info" id="loading-info">Datei 1 von 1</div>
+            <div class="loading-steps">
+                <div class="loading-step" id="step-ocr">
+                    <div class="step-indicator"></div>
+                    <span>OCR-Texterkennung</span>
+                </div>
+                <div class="loading-step" id="step-classify">
+                    <div class="step-indicator"></div>
+                    <span>Formulartyp erkennen</span>
+                </div>
+                <div class="loading-step" id="step-extract">
+                    <div class="step-indicator"></div>
+                    <span>Felder extrahieren</span>
+                </div>
+                <div class="loading-step" id="step-validate">
+                    <div class="step-indicator"></div>
+                    <span>Vollständigkeit prüfen</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <!-- Summary bar -->
+            <div class="results-summary" id="results-summary"></div>
+            <!-- Per-document results inserted here by JS -->
+            <div id="results-container"></div>
+            <button id="new-analysis-btn" class="btn-new-analysis">Neue Analyse</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Zuwendungsbestätigungen nach §§ 10b, 34g EStG &mdash; Anhang 37</span>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
